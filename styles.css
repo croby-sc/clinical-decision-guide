@@ -262,7 +262,7 @@
 /* Page 3 - Test Selector */
         .test-layout {
             display: flex;
-            justify-content: space-between;
+            justify-content: center;
             align-items: flex-start;
             max-width: 1800px;
             margin: 40px auto;
