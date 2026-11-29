@@ -6,7 +6,7 @@
 <!-- Author: Catherine Roby -->
 <!-- Course: Intro to Web Systems ITEC 362-->
 <!-- Assignment: Static Website for GitHub Pages-->
-<!-- Date: November 1 2026-->
+<!-- Date: November 29 2026-->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Clinical Decision Guide- Test Details</title>
@@ -85,50 +85,121 @@
         const test = params.get("test");
 
         const testDetails = {
-
-            "CT Chest w/contrast": {
+            "CT Chest with Contrast": {
                 purpose: "Provides detailed imaging of the lungs, mediastinum, pleura, and thoracic structures to evaluate causes of chest pain, shortness of breath, or abnormal chest X-ray findings.",
                 indications: "Chest pain with unclear cause, suspicion of pneumonia or infection, evaluation of masses or nodules, trauma to the chest, abnormal chest X-ray requiring further evaluation, suspected pleural effusion or pneumothorax, shortness of breath with unclear etiology.",
                 procedure: "5–10 minutes if all preparation has been completed.",
                 contra: "Severe allergy to iodinated contrast, renal impairment (eGFR <30), pregnancy (relative contraindication), inability to lie flat or remain still, unstable patient unable to leave monitored setting.",
-                risks: "Contrast reaction (mild → severe), contrast-induced nephropathy, radiation exposure, IV contrast extravasation, rare risk of anaphylaxis.",
+                risks: "Contrast reaction (mild to severe), contrast-induced nephropathy, radiation exposure, IV contrast extravasation, rare risk of anaphylaxis.",
                 prep: "Check kidney function (BMP), screen for contrast allergy, ensure IV access (18–20 gauge preferred), remove metal objects from chest area, hydration recommended after scan, patient must lie still during imaging."
             },
 
-            "CT Head": {
-                purpose: "Evaluates trauma, stroke, bleeding, or neurological symptoms using cross-sectional imaging of the brain.",
-                indications: "Head trauma, suspected stroke, altered mental status, severe headache, dizziness, syncope.",
-                procedure: "5 minutes.",
-                contra: "Pregnancy (relative), inability to remain still.",
-                risks: "Radiation exposure.",
-                prep: "No special preparation required."
+            "Electrocardiogram (EKG/ECG)": {
+                purpose: "Measures the electrical activity of the heart to identify abnormal heart rhythms, evidence of heart damage, and other cardiac conditions.",
+                indications: "Chest pain, palpitations, dizziness, syncope (fainting), shortness of breath, suspected arrhythmias, and evaluation of possible heart attack.",
+                procedure: "Typically 5–10 minutes.",
+                contra: "There are generally no contraindications to a standard EKG because it is noninvasive and painless.",
+                risks: "No significant risks. Some patients may experience minor skin irritation from adhesive electrodes.",
+                prep: "No special preparation is usually required. Patients should wear clothing that allows access to the chest, arms, and legs and remove jewelry that may interfere with electrode placement."
+            },
+
+            "Abdominal Ultrasound": {
+                purpose: "Uses sound waves to create images of abdominal organs such as the liver, gallbladder, pancreas, kidneys, and spleen.",
+                indications: "Right upper quadrant pain, suspected gallstones, abdominal swelling, abnormal liver function tests, kidney disorders, and evaluation of abdominal masses.",
+                procedure: "Approximately 20–45 minutes.",
+                contra: "There are generally no contraindications to an abdominal ultrasound.",
+                risks: "No known risks because ultrasound does not use radiation.",
+                prep: "Patients may be instructed to fast for 6–8 hours before the exam. For some studies, drinking water to fill the bladder may be required."
+            },
+
+            "CT Abdomen": {
+                purpose: "Provides detailed cross-sectional images of abdominal organs and structures to help diagnose injuries, infections, tumors, inflammation, and other abnormalities.",
+                indications: "Abdominal pain, suspected appendicitis, trauma, infection, masses, kidney stones, or unexplained gastrointestinal symptoms.",
+                procedure: "Approximately 10–30 minutes depending on whether contrast is used.",
+                contra: "Contrast allergy, severe kidney impairment when IV contrast is required, and certain pregnancy considerations.",
+                risks: "Exposure to ionizing radiation and possible reactions to contrast material when contrast is administered.",
+                prep: "Patients may be instructed not to eat for several hours before the exam. If contrast is used, kidney function and allergy history may be reviewed beforehand."
+            },
+
+            "Arterial Duplex (Doppler Ultrasound)": {
+                purpose: "Uses ultrasound technology to evaluate blood flow through the arteries and identify narrowing, blockages, or other vascular abnormalities.",
+                indications: "Leg pain with walking (claudication), cold extremities, nonhealing wounds, suspected peripheral arterial disease (PAD), decreased pulses, and follow-up of vascular procedures.",
+                procedure: "Approximately 60 minutes.",
+                contra: "The examination may be limited if the patient cannot tolerate pressure from the ultrasound probe or prolonged positioning due to severe pain or open wounds.",
+                risks: "No known risks because ultrasound does not use radiation.",
+                prep: "No special preparation is usually required. Patients should wear loose-fitting clothing and be prepared to remove pants, shoes, and socks."
+            },
+
+            "Venous Duplex (Doppler Ultrasound)": {
+                purpose: "Uses ultrasound technology to evaluate blood flow within the veins and identify blood clots, venous insufficiency, and other venous disorders.",
+                indications: "Leg swelling, suspected deep vein thrombosis (DVT), varicose veins, venous insufficiency, skin discoloration, and follow-up after vascular treatment.",
+                procedure: "Approximately 30–60 minutes.",
+                contra: "The examination may be limited if the patient cannot tolerate pressure from the ultrasound probe or touching of the affected area due to severe pain or open wounds.",
+                risks: "No known risks because ultrasound does not use radiation.",
+                prep: "Wear loose-fitting clothing and be prepared to remove pants, shoes, and socks."
+            },
+
+            "CTA with Runoff": {
+                purpose: "Provides detailed CT images of the arteries from the abdomen through the legs using IV contrast to identify narrowing, blockages, aneurysms, and other vascular abnormalities.",
+                indications: "Leg pain with walking (claudication), suspected peripheral arterial disease, poor circulation, nonhealing wounds, decreased pulses, vascular trauma, and preoperative vascular planning.",
+                procedure: "Approximately 15–30 minutes.",
+                contra: "Severe kidney impairment, history of severe contrast reactions, or inability to receive IV contrast material.",
+                risks: "Exposure to ionizing radiation and possible reactions to IV contrast material.",
+                prep: "Patients may be instructed not to eat for several hours before the examination. Kidney function and allergy history may be reviewed."
+            },
+
+            "CT Head (Without Contrast)": {
+                purpose: "Provides detailed images of the brain and skull to evaluate injuries, bleeding, stroke, and other neurological abnormalities.",
+                indications: "Headache, head trauma, stroke symptoms, dizziness, altered mental status, seizures, weakness, and sudden neurological changes.",
+                procedure: "Approximately 5–15 minutes.",
+                contra: "There are generally no contraindications. The exam may be limited if the patient is unable to remain still.",
+                risks: "Exposure to ionizing radiation.",
+                prep: "No special preparation is usually required. Remove eyeglasses, hearing aids, jewelry, and other metal objects."
             },
 
             "MRI Brain": {
-                purpose: "Provides detailed imaging for tumors, MS, seizures, and unexplained neurological deficits.",
-                indications: "Seizures, MS evaluation, tumor assessment, unexplained neurological symptoms.",
-                procedure: "30–60 minutes.",
-                contra: "Pacemakers, metal implants, severe claustrophobia.",
-                risks: "Noise, anxiety, rare heating of metal implants.",
-                prep: "Remove metal objects, screen for implants."
+                purpose: "Uses magnetic fields and radio waves to create detailed images of the brain and surrounding structures to evaluate neurological disorders and abnormalities.",
+                indications: "Chronic headaches, seizures, dizziness, weakness, numbness, stroke evaluation, multiple sclerosis, brain tumors, and unexplained neurological symptoms.",
+                procedure: "Approximately 30–60 minutes.",
+                contra: "Certain implanted medical devices, metallic foreign bodies, or severe claustrophobia.",
+                risks: "MRI does not use ionizing radiation. Risks may include discomfort, anxiety, or rare reactions to contrast material.",
+                prep: "Remove all metal objects and complete MRI safety screening before the examination."
             },
 
-            "EEG": {
-                purpose: "Measures electrical activity in the brain to evaluate seizures or abnormal brain function.",
-                indications: "Seizures, unexplained episodes, altered consciousness.",
-                procedure: "30–60 minutes.",
-                contra: "None significant.",
-                risks: "Minimal; possible skin irritation from electrodes.",
-                prep: "Clean scalp, avoid hair products."
+            "CT Chest PE Protocol": {
+                purpose: "Uses CT imaging and IV contrast to evaluate the pulmonary arteries for blood clots and other abnormalities within the chest.",
+                indications: "Shortness of breath, chest pain, coughing up blood, low oxygen levels, suspected pulmonary embolism, and pulmonary vascular abnormalities.",
+                procedure: "Approximately 10–20 minutes.",
+                contra: "Contrast allergy, severe kidney impairment when IV contrast is required, and certain pregnancy considerations.",
+                risks: "Exposure to ionizing radiation and possible reactions to IV contrast material.",
+                prep: "Kidney function and allergy history may be reviewed before contrast administration."
             },
 
-            "Carotid Ultrasound": {
-                purpose: "Evaluates blood flow and detects stenosis or plaque in carotid arteries.",
-                indications: "TIA, stroke symptoms, dizziness, syncope.",
-                procedure: "20–30 minutes.",
-                contra: "None significant.",
-                risks: "None significant.",
-                prep: "No preparation required."
+            "VQ Scan (Ventilation - Perfusion Scan)": {
+                purpose: "Evaluates airflow and blood flow within the lungs to help identify pulmonary embolism and other disorders affecting lung ventilation or perfusion.",
+                indications: "Suspected pulmonary embolism, unexplained shortness of breath, evaluation when CT contrast cannot be administered, and assessment of pulmonary blood flow.",
+                procedure: "Approximately 30–60 minutes.",
+                contra: "There are generally no absolute contraindications.",
+                risks: "Low exposure to radioactive materials used during the examination.",
+                prep: "A recent chest X-ray may be required. Inform your provider if pregnant or breastfeeding."
+            },
+
+            "MRI Lumbar Spine": {
+                purpose: "Uses magnetic fields and radio waves to create detailed images of the lumbar spine, spinal cord, discs, and surrounding soft tissues.",
+                indications: "Lower back pain, sciatica, leg numbness, weakness, suspected herniated disc, spinal stenosis, and evaluation of degenerative spinal conditions.",
+                procedure: "Approximately 30–60 minutes.",
+                contra: "Certain implanted medical devices, metallic foreign bodies, or severe claustrophobia.",
+                risks: "MRI does not use ionizing radiation. Risks may include discomfort, anxiety, or rare reactions to contrast material.",
+                prep: "Remove all metal objects and complete MRI safety screening before the examination."
+            },
+
+            "Thyroid Ultrasound": {
+                purpose: "Uses ultrasound technology to evaluate the thyroid gland for nodules, enlargement, cysts, inflammation, and other abnormalities.",
+                indications: "Neck swelling, thyroid nodules, abnormal thyroid function tests, enlarged thyroid gland, difficulty swallowing, and follow-up of known thyroid abnormalities.",
+                procedure: "Approximately 15–30 minutes.",
+                contra: "There are generally no contraindications.",
+                risks: "No known risks because ultrasound does not use radiation.",
+                prep: "No special preparation is usually required. Patients may be asked to remove necklaces or restrictive clothing around the neck."
             }
         };
 

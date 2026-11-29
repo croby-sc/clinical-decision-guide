@@ -5,7 +5,7 @@
 <!--Author: Catherine Roby -->
 <!-- Course: Intro to Web Systems ITEC 362-->
 <!-- Assignment: Static Website for GitHub Pages-->
-<!-- Date: October 27 2026-->
+<!-- Date: November 29 2026-->
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Clinical Decision Guide- Test Selector</title>
@@ -52,9 +52,6 @@
                     <ul class="test-list" id="test-list">                        
                     </ul>
                 <hr>
-                <p><strong>Future Feature:</strong> Browse all available tests</p>
-                <p>This feature will allow providers to search or browse tests directly without selecting a symptom.</p>
-                </div>
             </div>
         </div>
     </main>
@@ -76,24 +73,45 @@
             const testList = document.getElementById("test-list");
             const symptomHeading = document.getElementById("selected-symptom");
 
-            /* 3. If NO symptom was passed, show message */
+            /* 3. Allows test selection without symptom*/
             if (!symptom) {
+
                 testResults.style.display = "block";
+
                 testList.innerHTML = `
-                    <p>Please choose a symptom first.</p>
+                    <h4>Search Available Tests</h4>
+
+                    <p>
+                        Providers may search directly for a diagnostic test without
+                        selecting a symptom category. This enhancement was added in
+                        response to user feedback requesting a faster way to locate
+                        specific diagnostic tests.
+                    </p>
+
+                <input
+                type="text"
+                id="testSearch"
+                placeholder="Search for a diagnostic test..."
+                >
+
+                <div id="searchResults"></div>
+
+                <hr>
+
+                    <p><strong>Symptom-Based Search</strong></p>
                     <p><a href="symptoms.html">Go to Symptoms</a></p>
                 `;
-                return;
+            // return;
             }
 
             /* 4. Your symptom → test lookup table */
             const testsBySymptom = {
-                chest: ["ECG", "Chest X-ray", "CT Chest w/contrast", "Stress Test", "Echocardiogram"],
-                abdominal: ["Abdominal Ultrasound", "CT Abdomen", "HIDA Scan", "MRI Abdomen"],
-                vascular: ["Arterial Duplex", "Venous Duplex", "CTA Runoff"],
-                neuro: ["CT Head", "MRI Brain", "EEG", "Carotid Ultrasound"],
-                respiratory: ["Chest X-ray", "Pulmonary Embolism CT", "CT Chest", "V/Q Scan"],
-                other: ["Tests Coming Soon"]
+                chest: ["Electrocardiogram (EKG/ECG)", "CT Chest with Contrast"],
+                abdominal: ["Abdominal Ultrasound", "CT Abdomen"],
+                vascular: ["Arterial Duplex (Doppler Ultrasound)", "Venous Duplex (Doppler Ultrasound)", "CTA with Runoff"],
+                neuro: ["CT Head (Without Contrast)", "MRI Brain"],
+                respiratory: ["CT Chest PE Protocol", "VQ Scan (Ventilation - Perfusion Scan)"],
+                other: ["MRI Lumbar Spine", "Thyroid Ultrasound"]
             };
 
             /* 5. If a valid symptom was passed, show the correct tests */
@@ -112,8 +130,40 @@
 
                 testResults.style.display = "block";
             }
+                const allTests = [
+                    "CT Chest with Contrast",
+                    "Electrocardiogram (EKG/ECG)",
+                    "Abdominal Ultrasound",
+                    "CT Abdomen",
+                    "Arterial Duplex (Doppler Ultrasound)",
+                    "Venous Duplex (Doppler Ultrasound)",
+                    "CTA with Runoff",
+                    "CT Head (Without Contrast)",
+                    "MRI Brain",
+                    "CT Chest PE Protocol",
+                    "VQ Scan (Ventilation - Perfusion Scan)",
+                    "MRI Lumbar Spine",
+                    "Thyroid Ultrasound"
+                ];
 
-        });
+                document.addEventListener("input", function(e) {
+
+            if (e.target.id === "testSearch") {
+
+                const search = e.target.value.toLowerCase();
+
+                const results = document.getElementById("searchResults");
+
+                const matches = allTests.filter(test =>
+                test.toLowerCase().includes(search)
+            );
+
+                results.innerHTML = matches.map(test =>
+                `<p><a href="details.html?test=${encodeURIComponent(test)}">${test}</a></p>`
+            ).join("");
+            }
+            });
+            });
     </script>
 
     </body>

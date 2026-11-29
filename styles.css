@@ -2,7 +2,7 @@
 /* Author: Catherine Roby */
 /* Course: Intro to Web Systems ITEC 362 */
 /* Assignment: Static Website for GitHub Pages */
-/* Last update: November 1, 2026 */
+/* Last update: November 29, 2026 */
 
         *{box-sizing: border-box;}
         html,
@@ -279,9 +279,10 @@
         .test-image-column {
             display: flex;
             flex-direction: column;
-            align-items: center;   /* centers heading + image */
+            align-items: center; /* centers heading + image */
             gap: 20px;
             margin-top: -40px;
+
         }
 
         .test-heading {
@@ -298,7 +299,9 @@
             flex-direction: column;
             gap: 20px;
             max-width: 500px;
-            padding: 20px 40px; 
+            padding: 0 40px;
+            position: relative;
+            top: -60px;
         }        
 
         .test-details {
