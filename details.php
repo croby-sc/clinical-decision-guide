@@ -43,7 +43,7 @@ $row = $result->fetch_assoc();
     <body>
         <header>
             <div class="logo">
-                <img src="images/Logo2.jpg" alt="Site Logo">
+                <img src="images/Logo2.png" alt="Site Logo">
             </div>
             <h1>Clinical Decision Guide</h1>
         </header>
