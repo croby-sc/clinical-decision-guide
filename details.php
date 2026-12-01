@@ -32,9 +32,12 @@ $row = $result->fetch_assoc();
 <!-- Author: Catherine Roby -->
 <!-- Course: Intro to Web Systems ITEC 362-->
 <!-- Assignment: Static Website for GitHub Pages-->
-<!-- Date: November 29 2026-->
+<!-- Date: November 30 2026-->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Clinical Decision Guide for selecting symptoms and diagnostic test pathways.">
+    <meta name="keywords" content="clinical decision guide, diagnostic testing, symptoms, healthcare">
+    <meta name="author" content="Catherine Roby">
         <title>Clinical Decision Guide- Test Details</title>
 
         <link rel="stylesheet" href="styles.css">    
